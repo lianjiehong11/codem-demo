@@ -277,6 +277,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="approval-section section" id="approval">
+        <div className="section-rail"><span>06</span><i />APPROVAL PLUGIN</div>
+        <div className="workflow-intro"><span>FEISHU PROJECT APPROVAL</span><h2>飞书项目审批插件</h2><p>对接飞书审批开放能力：拉取审批任务、同意或驳回、接收事件回调，让项目节点与审批流自动联动。</p></div>
+      </section>
+
       <section className="stories-section section" id="stories">
         <div className="section-rail"><span>05</span><i />FIELD NOTES</div>
         <div className="story-layout">
