@@ -355,3 +355,55 @@ img { display: block; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+
+/* ===== Christmas Card（圣诞贺卡） ===== */
+.xcard-page { min-height:100vh; padding:56px clamp(20px,4vw,64px); background:#101725; color:#eef1f7; }
+.xcard-header { max-width:1080px; margin:0 auto 34px; }
+.xcard-back { color:#9db2ff; font-size:13px; text-decoration:none; }
+.xcard-back:hover { text-decoration:underline; }
+.xcard-header h1 { margin:18px 0 8px; font-size:clamp(34px,5vw,52px); letter-spacing:-.02em; }
+.xcard-header>p { margin:0; color:#aab3c6; font-size:15px; }
+.xcard-layout { display:grid; max-width:1080px; margin:0 auto; gap:34px; grid-template-columns:minmax(320px,1fr) 340px; align-items:start; }
+
+.xcard-stage { position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:18px; background:radial-gradient(120% 90% at 50% 0%,#1c2a45 0%,#0d1524 70%); padding:64px 32px; display:grid; place-items:center; min-height:480px; }
+.xcard-snowfield { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.xcard-snowfield i { position:absolute; top:-16px; border-radius:50%; background:rgba(255,255,255,.85); filter:blur(.4px); opacity:.75; animation:xcard-snowfall linear infinite; }
+@keyframes xcard-snowfall { 0%{transform:translate3d(0,-20px,0)} 100%{transform:translate3d(18px,560px,0)} }
+
+.xcard-card { position:relative; width:min(340px,100%); aspect-ratio:3/4; border:0; padding:0; background:transparent; cursor:pointer; perspective:1200px; display:block; }
+.xcard-card span { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; border-radius:14px; backface-visibility:hidden; transition:transform .7s cubic-bezier(.4,.2,.2,1); padding:26px; text-align:center; }
+.xcard-cover { transform:rotateY(0); box-shadow:0 26px 60px rgba(0,0,0,.45); }
+.xcard-inside { transform:rotateY(-180deg); box-shadow:0 26px 60px rgba(0,0,0,.45); }
+.xcard-card.is-open .xcard-cover { transform:rotateY(180deg); }
+.xcard-card.is-open .xcard-inside { transform:rotateY(0); }
+.xcard-emoji { font-size:54px; line-height:1; }
+.xcard-cover strong { font-size:24px; letter-spacing:.06em; }
+.xcard-cover small { color:rgba(255,255,255,.72); font-size:12px; }
+.xcard-recipient { font-size:17px; font-weight:600; }
+.xcard-message { margin:0; font-size:15px; line-height:1.9; color:rgba(255,255,255,.92); white-space:pre-wrap; overflow-wrap:anywhere; }
+.xcard-sender { font-size:13px; opacity:.8; }
+.xcard-hint { position:absolute; bottom:14px; left:0; right:0; margin:0; color:rgba(255,255,255,.45); font-size:12px; text-align:center; }
+
+.xcard-panel { display:flex; flex-direction:column; gap:20px; border:1px solid rgba(255,255,255,.12); border-radius:18px; background:rgba(255,255,255,.04); padding:26px; }
+.xcard-field label,.xcard-field-label { display:block; margin-bottom:8px; color:#9db2ff; font-size:12px; letter-spacing:.08em; }
+.xcard-field input,.xcard-field textarea { width:100%; box-sizing:border-box; border:1px solid rgba(255,255,255,.18); border-radius:10px; background:rgba(255,255,255,.06); color:#fff; font-size:14px; line-height:1.6; padding:10px 12px; outline:none; resize:vertical; }
+.xcard-field input:focus,.xcard-field textarea:focus { border-color:#9db2ff; }
+.xcard-style-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.xcard-style-options button { display:flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.18); border-radius:10px; background:rgba(255,255,255,.05); color:#dfe4ef; font-size:13px; padding:10px 12px; cursor:pointer; }
+.xcard-style-options button.active { border-color:#9db2ff; background:rgba(157,178,255,.16); }
+.xcard-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.xcard-primary,.xcard-copy { border:0; border-radius:10px; font-size:14px; padding:12px 0; cursor:pointer; }
+.xcard-primary { background:#9db2ff; color:#111a2e; font-weight:600; }
+.xcard-copy { background:transparent; border:1px solid rgba(255,255,255,.24); color:#e8ecf5; }
+
+/* 风格配色：封面与内页渐变 */
+.xcard-page.style-classic .xcard-card span { background:linear-gradient(160deg,#a3262f,#6c1220); color:#ffe9e0; }
+.xcard-page.style-midnight .xcard-card span { background:linear-gradient(160deg,#20315e,#0d1833); color:#e3ebff; }
+.xcard-page.style-pine .xcard-card span { background:linear-gradient(160deg,#1c5b40,#0e3527); color:#e2f4e4; }
+.xcard-page.style-snow .xcard-card span { background:linear-gradient(160deg,#f4f7fb,#d7dfec); color:#22304a; }
+
+@media (max-width: 900px) {
+  .xcard-layout { grid-template-columns:1fr; }
+  .xcard-stage { min-height:420px; padding:48px 20px; }
+}
+
